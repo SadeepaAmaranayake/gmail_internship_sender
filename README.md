@@ -1,6 +1,6 @@
 # Gmail Internship Application Sender
 
-This version does **not** use AI. You write one fixed email, add up to 20 recipients to a CSV, attach one CV PDF, then run the sender.
+This version does **not** use AI. You write one fixed email, add up to 50 recipients to a CSV, attach one CV PDF, then run the sender.
 
 ## 1. Requirements
 - Windows + Python 3.12
@@ -47,7 +47,7 @@ Example:
 `Dear {name},`
 If no name is supplied, the program uses `Dear Hiring Team,`.
 
-## 6. Add up to 10 recipients
+## 6. Add up to 50 recipients
 Edit `data/recipients.csv`. Example:
 
 ```csv
@@ -86,7 +86,7 @@ It then sends separate one-to-one emails, each with the same CV attachment. It d
 Successful sends are recorded in `data/sent_log.csv`. On later runs, the same company + email combination is skipped. Do not delete this file unless you intentionally want to reset the history.
 
 ## Important
-- The sender defaults to a maximum of 20 recipients per run. Set `MAX_RECIPIENTS` in `.env` to a value from 1 to 20; values above 20 are rejected.
+- The sender defaults to a maximum of 50 recipients per run. Set `MAX_RECIPIENTS` in `.env` to a value from 1 to 50; values above 50 are rejected. Review every message before sending; the sender still waits 12 seconds between messages.
 - It waits 12 seconds between messages.
 - Gmail sending limits and anti-abuse checks still apply. Do not use this to evade limits or send unsolicited repeated messages.
 - If Gmail reports a quota, spam, or abuse warning, stop.

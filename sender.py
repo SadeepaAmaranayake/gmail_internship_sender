@@ -26,10 +26,10 @@ TOKEN_FILE = ROOT / os.getenv("GOOGLE_TOKEN_FILE", "token.json")
 CV_FILE = ROOT / os.getenv("CV_PATH", "attachments/cv.pdf")
 CSV_FILE = ROOT / os.getenv("RECIPIENTS_CSV", "data/recipients.csv")
 TEMPLATE_FILE = ROOT / os.getenv("EMAIL_TEMPLATE", "email_template.txt")
-MAX_RECIPIENTS = int(os.getenv("MAX_RECIPIENTS", "10"))
+MAX_RECIPIENTS = int(os.getenv("MAX_RECIPIENTS", "50"))
 DELAY = int(os.getenv("SEND_DELAY_SECONDS", "12"))
-if not 1 <= MAX_RECIPIENTS <= 20:
-    raise ValueError("MAX_RECIPIENTS must be between 1 and 20.")
+if not 1 <= MAX_RECIPIENTS <= 50:
+    raise ValueError("MAX_RECIPIENTS must be between 1 and 50.")
 if DELAY < 0:
     raise ValueError("SEND_DELAY_SECONDS cannot be negative.")
 LOG_FILE = ROOT / "data" / "sent_log.csv"
